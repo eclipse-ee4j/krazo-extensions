@@ -10,7 +10,7 @@ pipeline {
     stage("Install") {
       steps {
         withMaven() {
-          sh "mvn -Pstaging clean install"
+          sh "mvn -U -Psnapshots,staging clean install"
         }
       }
     }
@@ -18,7 +18,7 @@ pipeline {
     stage("Tests") {
       steps {
         withMaven() {
-          sh "mvn -Pstaging test"
+          sh "mvn -Psnapshots,staging test"
         }
       }
     }
@@ -26,13 +26,13 @@ pipeline {
     stage("Integration-Test") {
         steps {
             withMaven() {
-              sh "wget https://download.eclipse.org/ee4j/glassfish/glassfish-8.0.5.zip"
-              sh "unzip glassfish-8.0.5.zip"
-              sh "glassfish8/bin/asadmin start-domain"
+              sh "wget https://repo1.maven.org/maven2/org/glassfish/main/distributions/glassfish/9.0.0-M4/glassfish-9.0.0-M4.zip"
+              sh "unzip glassfish-9.0.0-M4.zip"
+              sh "glassfish9/bin/asadmin start-domain"
 
-              sh "mvn -Pstaging,testsuite-glassfish verify"
+              sh "mvn -Psnapshots,staging,testsuite-glassfish verify"
 
-              sh "glassfish8/bin/asadmin stop-domain"
+              sh "glassfish9/bin/asadmin stop-domain"
             }
         }
     }
