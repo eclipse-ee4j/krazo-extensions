@@ -1,14 +1,13 @@
 # Eclipse Krazo Extensions
 
 The Eclipse Krazo Extensions are additional view engines which can be used in conjunction with [Jakarta MVC](https://github.com/eclipse-ee4j/mvc-api) and [Eclipse Krazo](https://github.com/eclipse-ee4j/krazo). The
-extensions try to keep up to date with the current Krazo release, but individual extensions might be bound to an
-older release (e. g. the Handlebars extensions) because of missing `jakarta.*` namespace compatible template engines.
+extensions are kept up to date with the current Krazo release.
 
 ## Current extensions
 
 - [Asciidoc](./asciidoc)
 - [Freemarker](./freemarker)
-- [Handlebars (MVC 1.0 / Krazo 1.0 ONLY)](./handlebars)
+- [Handlebars](./handlebars)
 - [Jinja2](./jinja2)
 - [Mustache](./mustache)
 - [Pebble](./pebble)

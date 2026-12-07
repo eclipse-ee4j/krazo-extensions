@@ -195,13 +195,15 @@
 				<dependency>
 					<groupId>jakarta.mvc</groupId>
 					<artifactId>jakarta.mvc-api</artifactId>
-					<scope>provided</scope>
+					<!-- packaged into the test archives, GlassFish doesn't provide Jakarta MVC -->
+					<scope>compile</scope>
 				</dependency>
 
 				<dependency>
 					<groupId>org.eclipse.krazo</groupId>
 					<artifactId>krazo-jersey</artifactId>
-					<scope>provided</scope>
+					<!-- packaged into the test archives, GlassFish doesn't provide Jakarta MVC -->
+					<scope>compile</scope>
 				</dependency>
 
 				<dependency>
