@@ -29,7 +29,7 @@ Please ensure you use the [Jakarta EE Codestyle](https://github.com/eclipse-ee4j
 ### Glassfish
 To run the Krazo testsuite with Eclipse Glassfish, you need to follow these steps:
 
-1. Download Eclipse Glassfish (min. Glassfish 7) from the [official download page](https://glassfish.org/download) and unzip it.
+1. Download Eclipse Glassfish (min. Glassfish 9, which implements Jakarta EE 12) from the [official download page](https://glassfish.org/download) and unzip it.
 2. Start Eclipse Glassfish via `glassfishX/glassfish/bin/startserv`. Replace the `X` with your Glassfish version.
 3. Go into the `testsuite` package of Eclipse Krazo Extentions and execute `mvn clean verify -Ptestsuite-glassfish`
 
