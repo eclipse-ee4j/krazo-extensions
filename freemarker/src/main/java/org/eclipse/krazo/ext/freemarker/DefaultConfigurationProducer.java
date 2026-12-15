@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2014-2015 Oracle and/or its affiliates. All rights reserved.
  * Copyright (c) 2018, 2019 Eclipse Krazo committers and contributors
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +24,9 @@ import org.eclipse.krazo.engine.ViewEngineConfig;
 import freemarker.cache.TemplateLoader;
 import freemarker.template.Configuration;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.inject.Produces;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletContext;
 import java.io.IOException;
@@ -42,8 +45,14 @@ public class DefaultConfigurationProducer {
     @Inject
     private ServletContext servletContext;
 
+    /**
+     * Produces the default configuration. This producer is a CDI reserve, so an application can
+     * replace it by declaring its own {@code @Produces @ViewEngineConfig} producer of the same type.
+     */
     @Produces
     @ViewEngineConfig
+    @Reserve
+    @Priority(0)
     public Configuration getConfiguration() {
 
         Configuration configuration = new Configuration(Configuration.VERSION_2_3_31);

@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2014-2015 Oracle and/or its affiliates. All rights reserved.
  * Copyright (c) 2018, 2019 Eclipse Krazo committers and contributors
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,7 +22,9 @@ package org.eclipse.krazo.ext.velocity;
 import org.apache.velocity.app.VelocityEngine;
 import org.eclipse.krazo.engine.ViewEngineConfig;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.inject.Produces;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletContext;
 
@@ -35,8 +38,14 @@ public class DefaultVelocityEngineProducer {
     @Inject
     private ServletContext servletContext;
 
+    /**
+     * Produces the default configuration. This producer is a CDI reserve, so an application can
+     * replace it by declaring its own {@code @Produces @ViewEngineConfig} producer of the same type.
+     */
     @Produces
     @ViewEngineConfig
+    @Reserve
+    @Priority(0)
     public VelocityEngine getVelocityEngine() {
         VelocityEngine velocityEngine = new VelocityEngine();
         velocityEngine.setProperty("resource.loader", "webapp");

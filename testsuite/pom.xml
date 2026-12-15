@@ -148,6 +148,13 @@
 			<artifactId>krazo-thymeleaf</artifactId>
 			<scope>provided</scope>
 		</dependency>
+
+		<!-- Handlebars API for the custom engine configuration in test code -->
+		<dependency>
+			<groupId>com.github.jknack</groupId>
+			<artifactId>handlebars</artifactId>
+			<scope>provided</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
