@@ -21,7 +21,9 @@ package org.eclipse.krazo.ext.handlebars;
 import com.github.jknack.handlebars.Handlebars;
 import org.eclipse.krazo.engine.ViewEngineConfig;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.inject.Produces;
+import jakarta.enterprise.inject.Reserve;
 
 /**
  * Producer for the Handlebars instance used by HandlebarsViewEngine.
@@ -29,8 +31,14 @@ import jakarta.enterprise.inject.Produces;
  * @author Christian Kaltepoth
  */
 public class DefaultHandlebarsProducer {
+    /**
+     * Produces the default configuration. This producer is a CDI reserve, so an application can
+     * replace it by declaring its own {@code @Produces @ViewEngineConfig} producer of the same type.
+     */
     @Produces
     @ViewEngineConfig
+    @Reserve
+    @Priority(0)
     public Handlebars getHandlebars() {
         return new Handlebars();
     }

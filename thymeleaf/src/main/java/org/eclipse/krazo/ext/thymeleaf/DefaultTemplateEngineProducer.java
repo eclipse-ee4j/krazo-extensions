@@ -19,9 +19,11 @@
  */
 package org.eclipse.krazo.ext.thymeleaf;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.inject.Any;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.inject.Produces;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Inject;
 import jakarta.mvc.MvcContext;
 import jakarta.mvc.engine.ViewEngine;
@@ -63,8 +65,14 @@ public class DefaultTemplateEngineProducer {
 		this.messageResolvers = messageResolvers;
 	}
 
+	/**
+	 * Produces the default configuration. This producer is a CDI reserve, so an application can
+	 * replace it by declaring its own {@code @Produces @ViewEngineConfig} producer of the same type.
+	 */
 	@Produces
 	@ViewEngineConfig
+	@Reserve
+	@Priority(0)
 	public TemplateEngine getTemplateEngine() {
 
 		IServletWebApplication servletApplication = applicationWrapper.get();

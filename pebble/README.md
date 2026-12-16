@@ -24,20 +24,20 @@ All the default values are the same as described in Pebble's documentation excep
 `loader` is forced to ServletLoader as it is recommended for application server usage.
 
 ## Providing custom `PebbleEngine`
-If you would like to completely override the default `PebbleEngineProducer` you can make use of the following code sample:
+If you would like to completely override the default `PebbleEngineProducer`, declare your own producer method.
+The default producer is a CDI [reserve](https://jakarta.ee/specifications/cdi/5.0/) (`@Reserve`), so an application
+producer takes precedence over it without `@Alternative` or `@Specializes`:
 ```java
-public class CustomPebbleEngineProducer extends PebbleEngineProducer {
+public class CustomPebbleEngineProducer {
 
-    @Context
+    @Inject
     ServletContext servletContext;
 
-    @Override
-    @Specializes
     @Produces
     @ViewEngineConfig
     public PebbleEngine pebbleEngine() {
         return new PebbleEngine.Builder()
-                .loader(new ServletLoader(servletContext))
+                .loader(new Servlet5Loader(servletContext))
                 //.autoEscaping(...)
                 //.addEscapingStrategy(...)
                 //...
@@ -46,5 +46,7 @@ public class CustomPebbleEngineProducer extends PebbleEngineProducer {
 
 }
 ```
+
+Extending `PebbleEngineProducer` and annotating the overriding method with `@Specializes` still works as well.
 
  [pebble]: https://pebbletemplates.io/

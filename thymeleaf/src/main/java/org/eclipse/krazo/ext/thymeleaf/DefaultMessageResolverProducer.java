@@ -26,8 +26,15 @@ import org.thymeleaf.messageresolver.IMessageResolver;
 
 /**
  * Producer for the default MessageResolver used by ThymeleafViewEngine.
- * Applications can override this by providing their own producer with higher priority
- * or by using {@link jakarta.enterprise.inject.Alternative}.
+ * <p>
+ * Message resolvers are additive: {@link DefaultTemplateEngineProducer} registers every
+ * {@code @ViewEngineConfig IMessageResolver} it finds, and Thymeleaf consults them by their order.
+ * Applications add resolvers by producing their own; they do not replace this one.
+ * <p>
+ * Unlike the default engine producers, this producer is deliberately <em>not</em> a
+ * {@link jakarta.enterprise.inject.Reserve}: when iterating an {@code Instance}, CDI drops reserve
+ * beans as soon as a non-reserve bean is present, so the default resolver would disappear from the
+ * chain as soon as an application added a custom one.
  *
  * @author Satoshi Seto
  */

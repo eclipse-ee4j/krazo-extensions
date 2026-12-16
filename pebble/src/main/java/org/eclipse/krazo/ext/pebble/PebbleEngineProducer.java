@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2014-2015 Oracle and/or its affiliates. All rights reserved.
  * Copyright (c) 2018-2021 Eclipse Krazo committers and contributors
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +26,9 @@ import com.mitchellbosecke.pebble.loader.Servlet5Loader;
 import java.lang.reflect.InvocationTargetException;
 import org.eclipse.krazo.engine.ViewEngineConfig;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.inject.Produces;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletContext;
 import java.util.Locale;
@@ -51,8 +54,14 @@ public class PebbleEngineProducer {
     protected PebbleEngineProducer() {
     }
 
+    /**
+     * Produces the default configuration. This producer is a CDI reserve, so an application can
+     * replace it by declaring its own {@code @Produces @ViewEngineConfig} producer of the same type.
+     */
     @Produces
     @ViewEngineConfig
+    @Reserve
+    @Priority(0)
     public PebbleEngine pebbleEngine() {
         PebbleEngine.Builder engine = new PebbleEngine.Builder();
 
